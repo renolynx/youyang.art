@@ -250,7 +250,7 @@
    "blocks": [
     {
      "type": "section",
-     "title": "A place to rest. A world to grow.",
+     "title": "Free the body, find support, and gain ample room for body and mind.",
      "body": "<p><strong>On the way to our dreams, what rhythms does the body keep repeating — the ones that wear us down, and the ones that carry us?</strong></p><p>Wilder Mountain Dojo helps people on that road see those rhythms, and choose which ones to keep.</p><p><strong>Basecamp · SooVAC, Minneapolis · Saturday, November 7, 2026</strong><br><em>What Sustains Us Internally, Even If…?</em><br>A free two-hour workshop on movement, mindfulness and Chinese ink drawing, 2–4 PM. Limited to 8 participants. A community-based outcome of my studies in the Enlight Fellowship, powered by Watson Institute. <a href=\"https://dojo.youyang.art/basecamp\">Sign up at dojo.youyang.art/basecamp</a></p>",
      "kicker": "Currently · Wilder Mountain Dojo",
      "links": [
@@ -326,7 +326,7 @@
     "blocks": [
      {
       "type": "section",
-      "title": "让休息有地方发生。",
+      "title": "解放身体，得到支持，获得宽裕的身心余地。",
       "body": "<p><strong>在追梦的路上，我们的身体一直在重复怎样的节奏？哪些在消耗我们，哪些在托着我们走？</strong></p><p>野山道场陪在路上的人看见这些节奏，选择留下哪一些。</p><p><strong>Basecamp · 明尼阿波利斯 SooVAC · 2026 年 11 月 7 日周六</strong><br><em>What Sustains Us Internally, Even If…?</em><br>一场免费的两小时工作坊：身体活动、正念与水墨画，下午 2–4 点，限 8 人。这是我在由 Watson Institute 提供的 Enlight Fellowship 中的社区学习成果。<a href=\"https://dojo.youyang.art/basecamp\">报名见 dojo.youyang.art/basecamp</a></p>",
       "kicker": "正在发生 · 野山道场",
       "links": [
@@ -2091,18 +2091,24 @@
    "slug": "wilder-mountain-dojo",
    "type": "editorial",
    "title": "Wilder Mountain Dojo / 野山道场",
-   "description": "Wilder Mountain Dojo helps people chasing a dream see the rhythms their bodies keep repeating: the ones that wear them down, and the ones that carry them. Basecamp workshops: Twin Cities, November 2026.",
+   "description": "Wilder Mountain Dojo: The way of becoming you. Free the body, find support, and gain ample room for body and mind. Basecamp: Saturday, November 7, 2026 at SooVAC, Minneapolis.",
    "hero": {
     "eyebrow": "Wilder Mountain Dojo · 野山道场",
-    "title": "A space to feel, to spark, and to meet.",
-    "subtitle": "Basecamp: What Sustains Us Internally, Even If…?",
-    "intro": "A free two-hour workshop at SooVAC, Minneapolis, on Saturday, November 7, 2026. Limited to 8 participants."
+    "title": "The way of becoming you.",
+    "subtitle": "Free the body, find support, and gain ample room for body and mind."
    },
    "blocks": [
     {
      "type": "section",
+     "title": "Draw a map of our unfolding life, with what sustains us all along.",
+     "body": "<p><strong>Put messy information in its place, reduce conflict and friction, and arrange your life, learning and connections without getting frazzled.</strong></p><p>Built for creative and somatic practitioners running one-person studios, it connects making, class preparation, registration and personal time. The calendar unfolds into linked, nestable rooms that branch and grow over time: as you organise your own project spaces, you are also organising the working context for AI. Each room keeps its own accumulating memory and experience, tended and carried forward by its resident AI, so that you and the AI work directly in the same space. It takes over the repeated labour of searching, moving, explaining and coordinating across many threads, and makes room for bodily practice, creative work and rest.</p>",
+     "kicker": "Living map · Calendar workspace"
+    },
+    {
+     "type": "section",
      "title": "On the way to our dreams, what rhythms does the body keep repeating — the ones that wear us down, and the ones that carry us?",
-     "body": "<p><strong>Wilder Mountain Dojo helps people on that road see those rhythms, and choose which ones to keep.</strong></p><p>Wilder Mountain Dojo is an inner-growth venture for people who have decided to set out after their own dream and are living through changes of place, work and way of life. It offers body-and-mind care, tools for a practice you can sustain, and a community where support can flow both ways. It was founded and is led by Youyang Yu, an artist, educator and community organiser living between China, the UK and the US.</p><p><em>To life pioneers, content creators and community leaders out on the road: what we want to support is a way of chasing a dream that still leaves room for your life.</em></p><p>Wilder Mountain is not only somewhere to step away when a dream wears you out. It is also where the wish to make things comes back, and where imagination, skills, work and relationships get room to grow. The way to a dream begins by embracing the present: we arrive along the way. Think of it as micro-dosing your dream, to prevent a self-sabotaging burnout.</p>"
+     "body": "<p><strong>Wilder Mountain Dojo helps people on that road see those rhythms, and choose which ones to keep.</strong></p><p>For people under pressure and looking for support as they navigate major shifts in life and career, and work independently. Through body awareness, drawing and conversation, they notice the patterns that repeat across their work, rest and social life, recognise what sustains them and what friction they'd like to cast off, and create their own bodily rhythm cards to bring back into their daily lives, as a minimal intervention towards a more sustainable life, while developing together the ways Wilder Mountain's community supports one another.</p>",
+     "kicker": "Workshop · Somatic drawing and rhythm exploration"
     },
     {
      "type": "section",
@@ -2120,27 +2126,6 @@
        "href": "mailto:qingdaoyyy@gmail.com?subject=Basecamp%20workshop%20enquiry"
       }
      ]
-    },
-    {
-     "type": "section",
-     "title": "On stage, and off it.",
-     "body": "<p>We keep our heads down doing the work, and we keep explaining to others what we are doing. All that self-examination and self-proving wears us out, as if we first had to become someone complete, certain and fully explainable before we were allowed to start the life we actually want. But being reliable on stage and in chaos backstage can both be true.</p><p>When instability, the pressure to improve and a heavy workload arrive together, finding time to rest becomes difficult in itself. Even when exhaustion forces us to stop, we may still feel that we should work harder, become more efficient and optimise ourselves into someone good enough. Rest can become the next task to complete.</p>"
-    },
-    {
-     "type": "section",
-     "title": "An alliance across time.",
-     "body": "<p>We will begin by coming back to the body: first moving and playing together to arrive in the present, then settling into meditation and feeling how the body is right now, noticing the patterns of action we keep repeating, and drawing what the body feels. We will also try imagining the self as a collective continually changing through time, allowing who you are now to form an alliance with yourself at different stages of life: understanding the self who worked so hard in the past, caring for present needs, and leaving some room for the future self.</p><p>A rhythm of rest and work can become a promise kept between allies. Practice begins with a small, real action: acknowledging the body’s limits, protecting a little time to rest, or expressing a need. Through listening and responding together, we practise bringing those needs into relationships, exploring how to receive support, offer support and build reciprocity.</p>"
-    },
-    {
-     "type": "section",
-     "title": "The afternoon, in four parts.",
-     "body": "<p><strong>Back to the body.</strong> I open with a short talk on coming back to the body and noticing the patterns of action we keep repeating. Then we move together with Baduanjin, a gentle traditional qigong exercise, and settle into mindful breathing to feel how the body is right now.</p><p><strong>Draw what you feel.</strong> With Chinese ink and brushes, we draw together on one long sheet of paper. No sketching, and nothing has to look good.</p><p><strong>Co-create cards.</strong> Everyone makes two cards: a pattern of action you keep repeating and don't like, and one you like, a repeated action that supports you and the people around you across time.</p><p><strong>Share.</strong> In circles of three or four, we share our cards and what we noticed. Speak if you want to, listen if you'd rather. I close by thanking everyone who joined this co-creation.</p>",
-     "kicker": "The day"
-    },
-    {
-     "type": "section",
-     "title": "Make two cards. The workshop is complete in itself.",
-     "body": "<p>In every session I will invite you to make two pattern cards of your own: one for a pattern of action you keep repeating and don't like, and one for a repeated action you like, one that supports you and the people around you over time. We close by sitting together and sharing our cards and what we noticed. The workshop is complete in itself: you don't need to become a user of any tool, contribute anything public, or join a later collaboration for it to count, and you don't have to explain any drawing. If you like, you can leave a card in Wilder Mountain Dojo's growing deck for the next person on the road.</p><p>Dreams can stay big. We want to start from one real room, so that the road towards them slowly grows places that can hold a life.</p>"
     },
     {
      "type": "section",
@@ -2163,18 +2148,24 @@
    ],
    "zh": {
     "title": "野山道场",
-    "description": "野山道场陪追梦路上的人，看见身体一再重复的节奏：哪些在消耗你，哪些在托着你走。Basecamp 于 2026 年 11 月在明尼苏达双子城举办。",
+    "description": "野山道场：成为你之路。解放身体，得到支持，获得宽裕的身心余地。Basecamp 于 2026 年 11 月 7 日在明尼阿波利斯 SooVAC 举办。",
     "hero": {
      "eyebrow": "野山道场 · Wilder Mountain Dojo",
-     "title": "能够感受、激发和相遇的空间",
-     "subtitle": "Basecamp：What Sustains Us Internally, Even If…?",
-     "intro": "2026 年 11 月 7 日周六，在明尼阿波利斯 SooVAC 的一场免费两小时工作坊，限 8 人。"
+     "title": "成为你之路。",
+     "subtitle": "解放身体，得到支持，获得宽裕的身心余地。"
     },
     "blocks": [
      {
       "type": "section",
+      "title": "画一张正在展开的生命地图，一路上支点绵延。",
+      "body": "<p><strong>收纳混乱信息，减少冲突和摩擦，安排自己的生活、学习、交流时不再焦头烂额。</strong></p><p>为独自成团的创意与身心工作者开发，连接创作、备课、课程报名与个人时间安排。日历展开彼此连接、可以嵌套、会随时间分叉生长的工作间：人组织自己的项目空间，也在为 AI 组织工作上下文。每个房间保留可积累的记忆与经验，由专属 AI 精灵协助整理和接续，让人与 AI 直接在同一空间里协作，减少多线工作中反复寻找、搬运、解释和协调的劳动，为身体练习、创作与休息腾出余地。</p>",
+      "kicker": "生命地图 · 日历工作间"
+     },
+     {
+      "type": "section",
       "title": "在追梦的路上，我们的身体一直在重复怎样的节奏？哪些在消耗我们，哪些在托着我们走？",
-      "body": "<p><strong>野山道场陪在路上的人看见这些节奏，选择留下哪一些。</strong></p><p>野山道场是一项心灵成长平台事业：为决定启程追求人生梦想、正在经历环境、事业和生活模式变化的人，提供身心照护、可持续实践的支持工具，构建互惠的社区关系。它由在中国、英国和美国之间跨国生活的艺术家、教育者和社区组织者俞悠洋发起并带领。</p><p><em>给在远征路上的人生开拓者、内容创作者、组织带领者：我们想支持的，是一条能够容纳生活的追梦之路。</em></p><p>野山不是只在梦想令人疲惫时，提供一处暂时退出的地方。它也要让人重新获得想做事的力量，让想象、能力、作品与关系有机会生长。抵达梦想之途是拥抱当下：我们在路途上抵达。就像给梦想「微剂量」：一点一点地追，免得自己把自己烧干。</p>"
+      "body": "<p><strong>野山道场陪在路上的人看见这些节奏，选择留下哪一些。</strong></p><p>面向在流动生活、职业变化与独立工作中承受压力、寻找支持的人。通过身体感知、绘画与交流，觉察生产、休息与社交中的重复模式，辨认支点与摩擦，创作由微小行动构成的可持续身体节奏卡，来带回日常生活，并共同发展野山社群的支持方式。</p>",
+      "kicker": "工作坊 · 身体绘画与节奏探索"
      },
      {
       "type": "section",
@@ -2192,27 +2183,6 @@
         "href": "mailto:qingdaoyyy@gmail.com?subject=Basecamp%20workshop%20enquiry"
        }
       ]
-     },
-     {
-      "type": "section",
-      "title": "台上与台下",
-      "body": "<p>我们需要持续埋头做事，也需要不断向别人说明自己正在做什么。反复的自我审视和自我证明让人疲惫：好像必须先成为一个完整、确定、能够充分解释自己的人，才有资格开始真正想要的生活。可是「台上的职业可靠」和「台下的兵荒马乱」，也许同时成立。</p><p>当生活里同时压着动荡、提升的压力和工作量的忙碌，「找到休息的时间」本身就成了一件难事。我们也许已经在筋疲力尽后被迫停下，却仍然觉得自己应该更努力、更有效率、更快优化调整成为一个足够好的人。连休息，都可能变成下一项需要完成的任务。</p>"
-     },
-     {
-      "type": "section",
-      "title": "与时间中的自己结盟",
-      "body": "<p>在工作坊里，我们会从回到身体开始：先一起在游戏里动起来、回到当下，再静下来冥想，感受身体此刻的样子，留意自己一再重复的行动模式，再把身体里的感受画出来。我们也会尝试把「自己」想象成一个在时间中持续变化的集体，让此刻的你与人生不同阶段的自己结盟：理解过去那个努力生活的自己，照顾此刻的需要，为未来的自己留下一些余地。</p><p>有节律的休息与工作，可以成为同盟之间的一次守约。练习从一个小而真实的行动开始：承认身体的限度，为自己保留一段休息，或说出一个需要。在共同倾听与回应中，我们也练习把这些需要带入关系，探索如何接受支持、给予支持，与彼此建立互惠。</p>"
-     },
-     {
-      "type": "section",
-      "title": "那天下午，分四段",
-      "body": "<p><strong>回到身体。</strong>我先讲一小段：回到身体，留意自己一再重复的行动模式。然后一起练八段锦（一套轻柔的传统气功），再静下来做正念呼吸，感受身体此刻的样子。</p><p><strong>画出感受。</strong>用毛笔和墨，在一张长卷上一起画。不打草稿，不求好看。</p><p><strong>共创卡牌。</strong>每人做两张卡：一张是你不喜欢、却一再重复的行动模式；一张是你喜欢的、跨越时间支持自己和身边人的重复行动。</p><p><strong>分享交流。</strong>三四人一圈，交流各自的卡和觉察。想说的人说，只想听的人听。最后，我会谢谢每一位加入这场共创的人。</p>",
-      "kicker": "那天"
-     },
-     {
-      "type": "section",
-      "title": "做两张卡；工作坊本身就是完整的",
-      "body": "<p>每一场，我都会邀请你创作两张自己的模式卡：一张写下你不喜欢、却一再重复的行动模式，一张写下你喜欢的、跨越时间支持自己和身边人的重复行动。最后我们围坐分享各自的卡与觉察。工作坊本身就是一份完整的交付：你不必成为任何工具的用户、贡献可以公开的内容，或加入后续合作，这次参与就已经有意义；也不必解释每一幅画。愿意的话，可以在野山道场共同生长的牌堆里留下一张卡，给下一个在路上的人。</p><p>梦想仍然可以很大。我们希望从一间真实的屋子开始，让走向梦想的过程，逐渐长出能够容纳生活的地方。</p>"
      },
      {
       "type": "section",
