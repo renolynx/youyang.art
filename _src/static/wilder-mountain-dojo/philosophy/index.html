@@ -30,7 +30,7 @@ a { color: inherit; }
 .bg { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: max(106vw, 106vh * 1456 / 816); aspect-ratio: 1456 / 816; background: var(--img) center / 100% 100% no-repeat; }
 .bg.zoom { scale: 1.9; transform-origin: 50.5% 60%; }
 .warm { position: absolute; inset: 0; mix-blend-mode: screen; background: radial-gradient(14% 10% at 50.5% 66%, var(--warm), transparent 70%); }
-.shade { position: absolute; inset: 0; background: linear-gradient(rgba(2, 5, 12, 0.8), transparent 150px), radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.45)); }
+.shade { position: absolute; inset: 0; opacity: 0; background: linear-gradient(rgba(2, 5, 12, 0.8), transparent 150px), radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.45)); }
 .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .fold text { paint-order: stroke; stroke: #040915; stroke-linejoin: round; font-family: var(--sans); fill: rgba(238, 242, 248, 0.78); letter-spacing: 0.08em; }
 .fold text.big { fill: var(--ink); }
@@ -55,31 +55,20 @@ a { color: inherit; }
 .site .here, .site .menu { display: none; }
 .map-link { position: fixed; right: 48px; top: 22px; z-index: 3; padding: 9px 16px; border-radius: 999px; background: var(--glass); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); font: 500 13px/1 var(--sans); letter-spacing: 0.12em; text-decoration: none; transition: opacity .3s; }
 [data-at="0"] .map-link { opacity: 0; visibility: hidden; }
-.island { position: fixed; z-index: 3; left: 64px; bottom: var(--b); width: 540px; --b: 72px; --rest: 40px; --h: 0px; --wait: .12s; pointer-events: auto; transition: opacity .3s, visibility 0s; }
-[data-at="0"] .island { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
-.nodes { position: absolute; left: 0; bottom: calc(var(--rest) - var(--b)); display: flex; align-items: center; padding: 5px; border-radius: 999px; background: var(--glass); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); transition: bottom .36s var(--ease); }
-.nodes::before, .nodes::after { content: ""; position: absolute; z-index: -1; left: 25px; right: 25px; top: 50%; height: 1px; background: rgba(238, 242, 248, 0.3); }
-.nodes a { position: relative; display: grid; grid-template-columns: 0fr; align-items: center; min-width: 30px; height: 30px; margin: 0 5px; border-radius: 999px; font: 400 12px/1 var(--sans); letter-spacing: 0.14em; color: #0a1630; text-decoration: none; transition: grid-template-columns .36s var(--ease), padding .36s var(--ease), margin .36s var(--ease), background-color .2s; }
-.nodes span { min-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: opacity .12s; }
-.nodes a.on span { opacity: 1; transition: opacity .2s .1s; }
-.nodes a::before { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: rgba(238, 242, 248, 0.6); transition: opacity .2s, background-color .36s, box-shadow .36s; }
-.nodes a.on { grid-template-columns: 1fr; padding: 0 13px 0 15px; background: var(--ink); }
-.nodes a.on::before { opacity: 0; }
-.nodes .dragon:not(.on) { min-width: 0; margin: 0; }
-.nodes .dragon::before { display: none; }
-.nodes::after { height: 2px; margin-top: -0.5px; background: linear-gradient(90deg, rgba(190, 215, 255, 0.9), rgba(255, 190, 130, 0.9)); box-shadow: 0 0 10px rgba(255, 200, 150, 0.45); opacity: 0; transition: opacity .36s; }
-.nodes[data-scale="all"]::after { opacity: 1; }
-.nodes[data-scale="all"] a::before { background: #fff; box-shadow: 0 0 10px 2px rgba(190, 215, 255, 0.7); }
-.nodes a:not(.on)::after { content: attr(data-name); content: attr(data-name) / ""; position: absolute; left: 50%; bottom: calc(100% + 12px); translate: -50% 0; padding: 7px 10px 7px 12px; border-radius: 999px; background: rgba(6, 12, 28, 0.8); color: var(--ink); white-space: nowrap; opacity: 0; transition: opacity .16s; pointer-events: none; }
-.nodes a:not(.on):focus-visible::after { opacity: 1; }
-@media (hover: hover) and (pointer: fine) { .nodes a:not(.on):hover::after { opacity: 1; } }
-.stack { position: absolute; left: 0; bottom: 0; max-width: 100%; transition: translate .5s var(--ease) var(--wait), opacity .5s var(--ease) var(--wait), visibility 0s var(--wait); }
-.island:not(.open) .stack { translate: 0 calc(100% + var(--b)); opacity: 0; visibility: hidden; transition: translate .36s var(--ease), opacity .36s var(--ease), visibility 0s .36s; }
-.island.open .nodes { bottom: var(--h); transition: bottom .5s var(--ease) var(--wait); }
-@media (prefers-reduced-motion: reduce) {
-  .island:not(.open) .stack { translate: none; }
-  .nodes, .island.open .nodes, .nodes a, .nodes a::before, .nodes span, .nodes a.on span { transition: none; }
-}
+.island { position: fixed; z-index: 3; left: 64px; bottom: var(--b); width: 540px; --b: 72px; --rest: 40px; pointer-events: auto; transition: visibility 0s; }
+[data-at="0"] .island { visibility: hidden; transition: visibility 0s .3s; }
+.nodes { position: absolute; left: 0; bottom: calc(var(--rest) - var(--b)); display: flex; padding: 5px; border-radius: 999px; background: var(--glass); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); transition: opacity .3s; }
+[data-at="0"] .nodes { opacity: 0; }
+.nodes a { position: relative; flex: none; width: 30px; height: 30px; border-radius: 999px; text-decoration: none; }
+.nodes a::before { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: rgba(238, 242, 248, 0.6); }
+.nodes a, .pill { font: 400 12px/1 var(--sans); letter-spacing: 0.14em; }
+.pill { position: absolute; left: 0; top: 5px; height: 30px; border-radius: 999px; overflow: hidden; background: var(--ink); color: #0a1630; pointer-events: none; }
+.pill b { position: absolute; left: 50%; top: 50%; padding-left: 0.14em; font-weight: 400; white-space: nowrap; }
+.nodes a span { position: absolute; left: 50%; bottom: calc(100% + 12px); translate: -50% 0; padding: 7px 10px 7px 12px; border-radius: 999px; background: rgba(6, 12, 28, 0.8); color: var(--ink); white-space: nowrap; opacity: 0; transition: opacity .16s; pointer-events: none; }
+.nodes a:not(.on):focus-visible span { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .nodes a:not(.on):hover span { opacity: 1; } }
+.stack { position: absolute; left: 0; bottom: 0; max-width: 100%; visibility: hidden; }
+.stack .panel { opacity: var(--in, 0); }
 main { position: relative; z-index: 2; pointer-events: none; }
 .station { position: relative; height: 100vh; height: 100dvh; scroll-snap-align: start; }
 .station:not(:last-child) { margin-bottom: 60vh; margin-bottom: 60dvh; }
@@ -141,13 +130,14 @@ main { position: relative; z-index: 2; pointer-events: none; }
 <body data-at="0">
 <div class="stage">
   <div class="layer map"><svg class="stars" aria-hidden="true"></svg><svg class="fold" role="group" aria-label="跨尺度折叠全图"></svg></div>
-  <div class="layer" aria-hidden="true" style="--ox: 52%; --oy: 67%;"><div class="bg"><div class="warm"></div></div><div class="shade"></div></div>
-  <div class="layer" aria-hidden="true"><div class="bg"></div><div class="shade"></div></div>
-  <div class="layer" aria-hidden="true"><div class="bg"></div><div class="shade"></div></div>
-  <div class="layer" aria-hidden="true"><div class="bg"></div><div class="shade"></div></div>
-  <div class="layer" aria-hidden="true"><div class="bg"></div><div class="shade"></div></div>
-  <div class="layer" aria-hidden="true" style="--oy: 74%;"><div class="bg zoom"><div class="warm"></div></div><div class="shade"></div></div>
-  <div class="layer" aria-hidden="true"><div class="bg"></div><div class="shade"></div></div>
+  <div class="layer" aria-hidden="true" style="--ox: 52%; --oy: 67%;"><div class="bg"><div class="warm"></div></div></div>
+  <div class="layer" aria-hidden="true"><div class="bg"></div></div>
+  <div class="layer" aria-hidden="true"><div class="bg"></div></div>
+  <div class="layer" aria-hidden="true"><div class="bg"></div></div>
+  <div class="layer" aria-hidden="true"><div class="bg"></div></div>
+  <div class="layer" aria-hidden="true" style="--oy: 74%;"><div class="bg zoom"><div class="warm"></div></div></div>
+  <div class="layer" aria-hidden="true"><div class="bg"></div></div>
+  <div class="shade"></div>
 </div>
 <header class="site">
   <a class="brand" href="https://youyang.art/">Youyang Yu</a>
@@ -174,20 +164,22 @@ main { position: relative; z-index: 2; pointer-events: none; }
       <aside class="note" id="n0" hidden><p>「人靠身体的经验去理解抽象的东西。」<small>Lakoff &amp; Johnson《我们赖以生存的隐喻》，1980</small></p></aside>
     </div>
   </section>
-  <div class="station" id="now" data-scale="now"></div>
-  <div class="station" id="fulcrum" data-scale="fulcrum"></div>
-  <div class="station" id="landscape" data-scale="landscape"></div>
-  <div class="station" id="cosmos" data-scale="cosmos"></div>
-  <div class="station" id="dragon" data-scale="all"></div>
-  <div class="station" id="return" data-scale="now"></div>
-  <div class="station" id="vase" data-scale="now"></div>
+  <div class="station" id="now"></div>
+  <div class="station" id="fulcrum"></div>
+  <div class="station" id="landscape"></div>
+  <div class="station" id="cosmos"></div>
+  <div class="station" id="dragon"></div>
+  <div class="station" id="return"></div>
+  <div class="station" id="vase"></div>
   <div class="island">
-    <nav class="nodes" aria-label="尺度">
-      <a href="#cosmos" data-scale="cosmos" data-name="宇宙"><span>宇宙</span></a>
-      <a href="#landscape" data-scale="landscape" data-name="山水"><span>山水</span></a>
-      <a href="#dragon" class="dragon" data-scale="all" inert><span>龙</span></a>
-      <a href="#fulcrum" data-scale="fulcrum" data-name="支点"><span>支点</span></a>
-      <a href="#now" data-scale="now" data-name="此刻"><span>此刻</span></a>
+    <nav class="nodes" aria-label="七屏">
+      <a href="#now"><span>此刻</span></a>
+      <a href="#fulcrum"><span>支点</span></a>
+      <a href="#landscape"><span>山水</span></a>
+      <a href="#cosmos"><span>宇宙</span></a>
+      <a href="#dragon"><span>龙</span></a>
+      <a href="#return"><span></span></a>
+      <a href="#vase"><span></span></a>
     </nav>
     <div class="stack" id="card">
       <div class="anchor" data-name="此刻" data-img="img/01-此刻.jpg" hidden>
@@ -256,7 +248,7 @@ main { position: relative; z-index: 2; pointer-events: none; }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const stations = [...document.querySelectorAll('.station')];
   const layers = [...document.querySelectorAll('.layer')];
-  const mapLayer = layers[0];
+  const mapLayer = layers[0], shade = document.querySelector('.shade');
   function drawMap() {
     const w = innerWidth, h = innerHeight, narrow = w < 900;
     const s = narrow ? Math.min(w * 0.9 / 680, h * 0.5 / 625) : Math.min(h * 0.77 / 625, w * 0.6 / 680);
@@ -298,8 +290,8 @@ main { position: relative; z-index: 2; pointer-events: none; }
   const MOVES = ['in', 'out', 'out', 'out', 'out', 'in', 'in'];
   function zoom(i, d) {
     if (reduce.matches) return 1;
-    if (d > 0) return MOVES[i] === 'in' ? 1 + d : 1 - 0.06 * d;
-    if (d < 0) return MOVES[i - 1] === 'in' ? 1 + 0.08 * d : 1 - 0.3 * d;
+    if (d > 0) return MOVES[i] === 'in' ? 1 + d : 1 - 0.04 * d;
+    if (d < 0) return MOVES[i - 1] === 'in' ? 1 + 0.04 * d : 1 - 0.3 * d;
     return 1;
   }
   const HOLD = 0.3, MOVE = 0.6;
@@ -307,30 +299,82 @@ main { position: relative; z-index: 2; pointer-events: none; }
   const measure = () => { tops = stations.map((st) => st.offsetTop); };
   const island = document.querySelector('.island'), nav = island.querySelector('.nodes'), stack = island.querySelector('.stack');
   const nodes = [...nav.querySelectorAll('a')], cards = [...stack.children];
-  const nowLabel = nav.querySelector('[data-scale="now"] span');
+  const pill = document.createElement('span');
+  pill.className = 'pill';
+  pill.setAttribute('aria-hidden', 'true');
+  const words = nodes.map((a, i) => {
+    const name = a.firstElementChild, word = document.createElement('b');
+    name.textContent ||= cards[i].dataset.name;
+    word.textContent = name.textContent;
+    pill.appendChild(word);
+    return word;
+  });
+  nav.appendChild(pill);
   cards.forEach((card, i) => layers[i + 1].style.setProperty('--img', 'url("' + card.dataset.img + '")'));
-  const NEAR = 0.3;
-  const lift = () => island.style.setProperty('--h', stack.offsetHeight + 10 + 'px');
-  new ResizeObserver(lift).observe(stack);
-  let at = -1, open = false, userOpen = true;
+  const NEAR = 0.3, DOT = 30, PAD = 5;
+  let at = -1, open = false, userOpen = true, raised = false, waiting = 0, shown = -1;
+  const page = { x: 0, v: 0 }, lift = { x: 0, v: 0 };
+  const chase = (s, to, w, dt) => {
+    const d = s.x - to, c = s.v + w * d, e = Math.exp(-w * dt);
+    s.x = to + (d + c * dt) * e;
+    s.v = (s.v - w * c * dt) * e;
+    if (Math.abs(s.x - to) > 0.001 || Math.abs(s.v) > 0.01) return true;
+    s.x = to; s.v = 0;
+    return false;
+  };
+  let full = [], rise = 0;
+  const size = () => {
+    const css = getComputedStyle(island), px = (name) => parseFloat(css.getPropertyValue(name));
+    full = words.map((word) => Math.ceil(word.offsetWidth) + 26);
+    rise = stack.offsetHeight + 10 + px('--b') - px('--rest');
+  };
+  function draw() {
+    const p = page.x, k = Math.min(Math.floor(p), nodes.length - 1), f = p - k;
+    const wide = full.map((w, i) => DOT + (w - DOT) * Math.max(0, 1 - Math.abs(p - i)));
+    nodes.forEach((a, i) => { a.style.width = wide[i] + 'px'; });
+    pill.style.transform = 'translateX(' + (PAD + wide.slice(0, k).reduce((sum, w) => sum + w, 0) + f * wide[k]) + 'px)';
+    pill.style.width = full[k] + f * ((full[k + 1] ?? full[k]) - full[k]) + 'px';
+    words.forEach((word, i) => {
+      word.style.opacity = Math.max(0, 1 - 1.7 * Math.abs(p - i));
+      word.style.transform = 'translate(-50%, -50%) translateX(' + (i - p) * 12 + 'px)';
+    });
+    const q = lift.x, up = reduce.matches ? +raised : q;
+    nav.style.transform = 'translateY(' + -up * rise + 'px)';
+    stack.style.transform = reduce.matches ? 'none' : 'translateY(' + (1 - q) * rise + 'px)';
+    stack.style.setProperty('--in', q);
+    stack.style.visibility = q > 0 ? 'visible' : 'hidden';
+  }
+  let running = false, last = 0;
+  function tick(now) {
+    const dt = Math.min(0.032, (now - last) / 1000), to = Math.max(0, at - 1);
+    last = now;
+    if (reduce.matches) page.x = to;
+    const going = chase(page, to, 14, dt);
+    if (shown !== at && lift.x < 0.01) {
+      shown = at;
+      cards.forEach((card, i) => { card.hidden = i !== at - 1; });
+      size();
+    }
+    const up = raised && shown === at;
+    const moving = chase(lift, +up, up ? 13 : 17, dt);
+    draw();
+    running = going || moving || shown !== at || up !== raised;
+    if (running) requestAnimationFrame(tick);
+  }
+  const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } };
+  new ResizeObserver(() => { size(); draw(); }).observe(stack);
   function show() {
-    const st = stations[at], which = st.dataset.scale;
     document.body.dataset.at = at;
-    nav.dataset.scale = which || '';
-    cards.forEach((card, i) => { card.hidden = i !== at - 1; });
-    nowLabel.textContent = which === 'now' && cards[at - 1].dataset.name || '此刻';
-    for (const a of nodes) {
-      const on = a.dataset.scale === which;
+    nodes.forEach((a, i) => {
+      const on = i === at - 1;
       a.classList.toggle('on', on);
       a.toggleAttribute('aria-current', on);
       if (on) a.setAttribute('aria-controls', 'card');
       else { a.removeAttribute('aria-controls'); a.removeAttribute('aria-expanded'); }
-    }
-    nav.querySelector('.dragon').inert = which !== 'all';
+    });
     closeNotes();
-    lift();
   }
-  function frame() {
+  function frame(tapped) {
     const y = Math.max(0, scrollY), last = stations.length - 1;
     let k = 0;
     while (k < last && y >= tops[k + 1]) k++;
@@ -341,15 +385,21 @@ main { position: relative; z-index: 2; pointer-events: none; }
       layer.style.visibility = o > 0.001 ? 'visible' : 'hidden';
       layer.style.setProperty('--s', i === k ? zoom(i, t) : i === k + 1 ? zoom(i, t - 1) : 1);
     });
+    shade.style.opacity = k ? 1 : t;
     const now = t < 0.5 ? k : k + 1;
     const o = now > 0 && userOpen && Math.abs(y - tops[now]) < innerHeight * NEAR;
     if (now !== at) {
       if (at >= 0) history.replaceState(null, '', '#' + stations[now].id);
+      else page.x = Math.max(0, now - 1);
       at = now;
       show();
+      wake();
     } else if (o === open) return;
     open = o;
-    island.classList.toggle('open', o);
+    clearTimeout(waiting);
+    const go = () => { raised = o; wake(); };
+    if (o && !tapped) waiting = setTimeout(go, 120);
+    else go();
     const cur = nav.querySelector('.on');
     if (cur) cur.setAttribute('aria-expanded', o);
     if (o) return;
@@ -361,13 +411,12 @@ main { position: relative; z-index: 2; pointer-events: none; }
     e.preventDefault();
     if (Math.abs(scrollY - tops[at]) < innerHeight * NEAR) userOpen = !open;
     else { userOpen = true; scrollTo({ top: tops[at] }); }
-    island.style.setProperty('--wait', '0s');
-    frame();
+    frame(true);
   });
   let queued = false;
-  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; island.style.removeProperty('--wait'); frame(); }); } }, { passive: true });
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; frame(); }); } }, { passive: true });
   let resizing = 0;
-  addEventListener('resize', () => { clearTimeout(resizing); resizing = setTimeout(() => { measure(); drawMap(); frame(); }, 120); });
+  addEventListener('resize', () => { clearTimeout(resizing); resizing = setTimeout(() => { measure(); drawMap(); size(); draw(); frame(); }, 120); });
   const closeNotes = () => {
     for (const mark of document.querySelectorAll('.mark[aria-expanded="true"]')) {
       mark.setAttribute('aria-expanded', 'false');
