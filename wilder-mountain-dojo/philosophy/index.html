@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>野山道场 · 跨尺度折叠</title>
+<meta name="description" content="野山道场的哲学页：一张跨尺度折叠的宇宙地图。从此刻的身体出发，沿龙的路线拉远到支点、山水、宇宙，再回到身体。">
+<style>
+:root {
+  color-scheme: dark;
+  --ink: #eef2f8;
+  --ink-soft: rgba(238, 242, 248, 0.66);
+  --glass: rgba(6, 12, 28, 0.56);
+  --night: #012b55;
+  --warm: rgba(255, 176, 104, 0.30);
+  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  --sans: "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+* { box-sizing: border-box; }
+html { scroll-snap-type: y proximity; background: var(--night); -webkit-tap-highlight-color: transparent; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; color: var(--ink); font-family: var(--sans); background: var(--night); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid #9fc2ff; outline-offset: 3px; }
+.stage { position: fixed; inset: 0; overflow: hidden; opacity: 0; transition: opacity .9s var(--ease); }
+.ready .stage { opacity: 1; }
+.layer { position: absolute; inset: 0; opacity: 0; visibility: hidden; transform: scale(var(--s, 1)); transform-origin: var(--ox, 50%) var(--oy, 50%); }
+.layer.map { opacity: 1; visibility: visible; }
+.bg { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: max(106vw, 106vh * 1456 / 816); aspect-ratio: 1456 / 816; background: var(--img) center / 100% 100% no-repeat; }
+.bg.zoom { scale: 1.9; transform-origin: 50.5% 60%; }
+.warm { position: absolute; inset: 0; mix-blend-mode: screen; background: radial-gradient(14% 10% at 50.5% 66%, var(--warm), transparent 70%); }
+.shade { position: absolute; inset: 0; background: linear-gradient(rgba(2, 5, 12, 0.8), transparent 150px), radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.45)); }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fold text { paint-order: stroke; stroke: #040915; stroke-linejoin: round; font-family: var(--sans); fill: rgba(238, 242, 248, 0.78); letter-spacing: 0.08em; }
+.fold text.big { fill: var(--ink); }
+.fold a { cursor: pointer; outline: none; }
+.fold .hit { fill: none; stroke: transparent; pointer-events: stroke; }
+.fold .core-hit { fill: transparent; stroke: none; pointer-events: all; }
+.fold a:hover text, .fold a:focus-visible text { fill: #fff; }
+.fold a:focus-visible text { stroke: #3d6bc4; }
+.fold a:hover .hit { stroke: rgba(238, 242, 248, 0.07); }
+.fold a:focus-visible .hit { stroke: rgba(159, 194, 255, 0.6); }
+.fold a:focus-visible .core-hit { stroke: rgba(159, 194, 255, 0.6); stroke-width: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .breath { animation: breath 4.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes breath { 50% { transform: scale(1.18); opacity: .82; } }
+}
+@media (prefers-reduced-motion: reduce) { .stage { transition: none; } }
+.site { position: fixed; left: 48px; top: 30px; right: 48px; z-index: 3; display: flex; gap: 28px; align-items: baseline; font: 500 11px/1 var(--sans); letter-spacing: 0.16em; color: #c3ccd9; }
+.site a { text-decoration: none; }
+.site .links { display: flex; gap: 28px; }
+.site .brand { font-weight: 600; letter-spacing: 0.04em; font-size: 15px; color: var(--ink); margin-right: 12px; }
+.site .links [aria-current] { color: var(--ink); }
+.site .here, .site .menu { display: none; }
+.map-link { position: fixed; right: 48px; top: 22px; z-index: 3; padding: 9px 16px; border-radius: 999px; background: var(--glass); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); font: 500 13px/1 var(--sans); letter-spacing: 0.12em; text-decoration: none; transition: opacity .3s; }
+[data-at="0"] .map-link { opacity: 0; visibility: hidden; }
+.island { position: fixed; z-index: 3; left: 64px; bottom: var(--b); width: 540px; --b: 72px; --rest: 40px; --h: 0px; --wait: .12s; pointer-events: auto; transition: opacity .3s, visibility 0s; }
+[data-at="0"] .island { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+.nodes { position: absolute; left: 0; bottom: calc(var(--rest) - var(--b)); display: flex; align-items: center; padding: 5px; border-radius: 999px; background: var(--glass); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); transition: bottom .36s var(--ease); }
+.nodes::before, .nodes::after { content: ""; position: absolute; z-index: -1; left: 25px; right: 25px; top: 50%; height: 1px; background: rgba(238, 242, 248, 0.3); }
+.nodes a { position: relative; display: grid; grid-template-columns: 0fr; align-items: center; min-width: 30px; height: 30px; margin: 0 5px; border-radius: 999px; font: 400 12px/1 var(--sans); letter-spacing: 0.14em; color: #0a1630; text-decoration: none; transition: grid-template-columns .36s var(--ease), padding .36s var(--ease), margin .36s var(--ease), background-color .2s; }
+.nodes span { min-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: opacity .12s; }
+.nodes a.on span { opacity: 1; transition: opacity .2s .1s; }
+.nodes a::before { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: rgba(238, 242, 248, 0.6); transition: opacity .2s, background-color .36s, box-shadow .36s; }
+.nodes a.on { grid-template-columns: 1fr; padding: 0 13px 0 15px; background: var(--ink); }
+.nodes a.on::before { opacity: 0; }
+.nodes .dragon:not(.on) { min-width: 0; margin: 0; }
+.nodes .dragon::before { display: none; }
+.nodes::after { height: 2px; margin-top: -0.5px; background: linear-gradient(90deg, rgba(190, 215, 255, 0.9), rgba(255, 190, 130, 0.9)); box-shadow: 0 0 10px rgba(255, 200, 150, 0.45); opacity: 0; transition: opacity .36s; }
+.nodes[data-scale="all"]::after { opacity: 1; }
+.nodes[data-scale="all"] a::before { background: #fff; box-shadow: 0 0 10px 2px rgba(190, 215, 255, 0.7); }
+.nodes a:not(.on)::after { content: attr(data-name); content: attr(data-name) / ""; position: absolute; left: 50%; bottom: calc(100% + 12px); translate: -50% 0; padding: 7px 10px 7px 12px; border-radius: 999px; background: rgba(6, 12, 28, 0.8); color: var(--ink); white-space: nowrap; opacity: 0; transition: opacity .16s; pointer-events: none; }
+.nodes a:not(.on):focus-visible::after { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .nodes a:not(.on):hover::after { opacity: 1; } }
+.stack { position: absolute; left: 0; bottom: 0; max-width: 100%; transition: translate .5s var(--ease) var(--wait), opacity .5s var(--ease) var(--wait), visibility 0s var(--wait); }
+.island:not(.open) .stack { translate: 0 calc(100% + var(--b)); opacity: 0; visibility: hidden; transition: translate .36s var(--ease), opacity .36s var(--ease), visibility 0s .36s; }
+.island.open .nodes { bottom: var(--h); transition: bottom .5s var(--ease) var(--wait); }
+@media (prefers-reduced-motion: reduce) {
+  .island:not(.open) .stack { translate: none; }
+  .nodes, .island.open .nodes, .nodes a, .nodes a::before, .nodes span, .nodes a.on span { transition: none; }
+}
+main { position: relative; z-index: 2; pointer-events: none; }
+.station { position: relative; height: 100vh; height: 100dvh; scroll-snap-align: start; }
+.station:not(:last-child) { margin-bottom: 60vh; margin-bottom: 60dvh; }
+.anchor { position: relative; pointer-events: auto; }
+.anchor.top { position: absolute; top: 150px; right: 72px; max-width: 520px; }
+.panel { position: relative; padding: 30px 34px 32px; border-radius: 24px; background: linear-gradient(rgba(6, 12, 28, 0.62), rgba(6, 12, 28, 0.5) 96px); backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3); }
+.label, .main, .quote { text-shadow: 0 1px 14px rgba(2, 6, 16, 0.8), 0 0 3px rgba(2, 6, 16, 0.55); }
+.label { text-shadow: 0 0 4px rgba(2, 6, 16, 0.8), 0 1px 14px rgba(2, 6, 16, 0.85); }
+.label { margin: 0 0 18px; font: 500 13px/1 var(--sans); letter-spacing: 0.22em; }
+.main, .quote, .note { text-wrap: pretty; }
+.main, .quote { margin: 0; font: 400 24px/1.75 var(--serif); }
+.quote { color: #cfe0f6; }
+.main + .main, .quote + .main { margin-top: 10px; }
+.mark { position: absolute; top: 22px; right: 22px; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; font: 500 12px/1 var(--sans); color: var(--ink); background: rgba(4, 9, 21, 0.42); cursor: pointer; }
+.mark[aria-expanded="true"] { background: var(--ink); color: #0a1630; }
+.stack .mark { top: 37px; }
+.stack .panel > :first-child { padding-right: 28px; }
+.note { position: absolute; bottom: 0; left: calc(100% + 20px); width: max-content; max-width: 360px; padding: 18px 22px; border-radius: 18px; background: rgba(6, 12, 28, 0.62); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); font: 400 15px/1.7 var(--serif); }
+.top .note { left: auto; right: 0; bottom: auto; top: calc(100% + 16px); }
+.note::before { content: ""; position: absolute; top: 0; bottom: 0; right: calc(100% - 20px); width: 40px; }
+.top .note::before { top: auto; bottom: calc(100% - 20px); left: 0; right: 0; width: auto; height: 36px; }
+.note small { display: block; margin-top: 6px; font: 400 12px/1.5 var(--sans); letter-spacing: 0.08em; color: var(--ink-soft); }
+.note p { margin: 0; }
+.note p + p { margin-top: 18px; }
+@media (hover: hover) and (min-width: 900px) { body:not([data-quiet]) .anchor:hover .note[hidden] { display: block; animation: note-in .16s .3s backwards; } }
+@keyframes note-in { from { opacity: 0; } }
+.ways { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.ways > * { padding: 11px 18px; border-radius: 999px; background: rgba(238, 242, 248, 0.14); font: 500 14px/1 var(--sans); letter-spacing: 0.08em; text-decoration: none; }
+.ways a:hover { background: rgba(238, 242, 248, 0.24); }
+.ways span { opacity: 0.5; } 
+@media (max-width: 899px) {
+  .site { left: 28px; right: 28px; align-items: center; }
+  .site .links { display: none; }
+  .site .here { display: inline; margin-left: auto; color: var(--ink); }
+  .site .menu { display: grid; place-items: center; width: 44px; height: 44px; margin: -14px -12px -14px 0; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+  .site .menu svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+  .site[data-open] .links { display: grid; gap: 0; position: absolute; top: 34px; right: -6px; padding: 8px; border-radius: 18px; background: rgba(6, 12, 28, 0.86); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+  .site[data-open] .links a { padding: 14px 16px; }
+  .map-link { display: none; }
+  .anchor.top { top: auto; bottom: 48px; left: 28px; right: 28px; }
+  .island { left: 28px; right: 28px; width: auto; max-width: 520px; --b: 48px; --rest: 32px; }
+  .note, .top .note { top: auto; left: 0; right: auto; bottom: calc(100% + 12px); max-width: 100%; }
+  .stack .note { bottom: calc(100% + 62px); }
+  .note::before { display: none; }
+  .main, .quote { font-size: 21px; }
+}
+@media (max-width: 640px) {
+  .site { left: 22px; right: 22px; top: 22px; }
+  .anchor.top { left: 16px; right: 16px; bottom: 28px; max-width: none; }
+  .island { left: 16px; right: 16px; max-width: none; --b: 28px; --rest: 28px; }
+  .stack { right: 0; }
+  .nodes { right: 0; width: max-content; margin-inline: auto; }
+  .panel { padding: 24px 24px 26px; }
+  .stack .mark { top: 28px; right: 16px; }
+  .main, .quote { font-size: 20px; }
+}
+</style>
+</head>
+<body data-at="0">
+<div class="stage">
+  <div class="layer map"><svg class="stars" aria-hidden="true"></svg><svg class="fold" role="group" aria-label="跨尺度折叠全图"></svg></div>
+  <div class="layer" aria-hidden="true" style="--ox: 52%; --oy: 67%;"><div class="bg"><div class="warm"></div></div><div class="shade"></div></div>
+  <div class="layer" aria-hidden="true"><div class="bg"></div><div class="shade"></div></div>
+  <div class="layer" aria-hidden="true"><div class="bg"></div><div class="shade"></div></div>
+  <div class="layer" aria-hidden="true"><div class="bg"></div><div class="shade"></div></div>
+  <div class="layer" aria-hidden="true"><div class="bg"></div><div class="shade"></div></div>
+  <div class="layer" aria-hidden="true" style="--oy: 74%;"><div class="bg zoom"><div class="warm"></div></div><div class="shade"></div></div>
+  <div class="layer" aria-hidden="true"><div class="bg"></div><div class="shade"></div></div>
+</div>
+<header class="site">
+  <a class="brand" href="https://youyang.art/">Youyang Yu</a>
+  <nav class="links" id="site-links" aria-label="youyang.art">
+    <a href="https://youyang.art/work/">WORK</a>
+    <a href="https://youyang.art/wilder-mountain-dojo/" aria-current="true">WILDER MOUNTAIN DOJO</a>
+    <a href="https://youyang.art/writing/">WRITING</a>
+    <a href="https://youyang.art/about/">ABOUT</a>
+    <a href="https://youyang.art/zh/wilder-mountain-dojo/" lang="zh-Hans">中文</a>
+  </nav>
+  <a class="here" href="#map">野山道场</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="site-links" aria-label="菜单"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+</header>
+<a class="map-link" href="#map">全图</a>
+<main>
+  <section class="station" id="map" aria-labelledby="t0">
+    <div class="anchor top">
+      <article class="panel">
+        <h2 class="label" id="t0">全图 · 跨尺度折叠</h2>
+        <p class="main">我正在开发的产品很像是一个跨尺度折叠的信息结构。很多不同的意象是视野放到不同尺度里所看到的不同形象。</p>
+        <p class="main">人通过隐喻，来理解抽象的概念。</p>
+        <button class="mark" type="button" aria-expanded="false" aria-controls="n0">注</button>
+      </article>
+      <aside class="note" id="n0" hidden><p>「人靠身体的经验去理解抽象的东西。」<small>Lakoff &amp; Johnson《我们赖以生存的隐喻》，1980</small></p></aside>
+    </div>
+  </section>
+  <div class="station" id="now" data-scale="now"></div>
+  <div class="station" id="fulcrum" data-scale="fulcrum"></div>
+  <div class="station" id="landscape" data-scale="landscape"></div>
+  <div class="station" id="cosmos" data-scale="cosmos"></div>
+  <div class="station" id="dragon" data-scale="all"></div>
+  <div class="station" id="return" data-scale="now"></div>
+  <div class="station" id="vase" data-scale="now"></div>
+  <div class="island">
+    <nav class="nodes" aria-label="尺度">
+      <a href="#cosmos" data-scale="cosmos" data-name="宇宙"><span>宇宙</span></a>
+      <a href="#landscape" data-scale="landscape" data-name="山水"><span>山水</span></a>
+      <a href="#dragon" class="dragon" data-scale="all" inert><span>龙</span></a>
+      <a href="#fulcrum" data-scale="fulcrum" data-name="支点"><span>支点</span></a>
+      <a href="#now" data-scale="now" data-name="此刻"><span>此刻</span></a>
+    </nav>
+    <div class="stack" id="card">
+      <div class="anchor" data-name="此刻" data-img="img/01-此刻.jpg" hidden>
+        <article class="panel" aria-label="此刻 · 身体">
+          <p class="main">以身体为入口，重新理解时间。</p>
+          <p class="main">身体作为维持注意力的界面。</p>
+          <button class="mark" type="button" aria-expanded="false" aria-controls="n1">注</button>
+        </article>
+        <aside class="note" id="n1" hidden><p>「盖身即山川而取之，则山水之意度见矣。」<small>郭熙《林泉高致·山水训》</small></p></aside>
+      </div>
+      <div class="anchor" data-name="近看" data-img="img/02-支点.jpg" hidden>
+        <article class="panel" aria-label="近看 · 支点">
+          <p class="quote">「近看之以取其质。」</p>
+          <p class="main">当我找到适合的身体姿势，让体重被更多支点撑起时，我就可以相对从容的移动。</p>
+          <button class="mark" type="button" aria-expanded="false" aria-controls="n2">注</button>
+        </article>
+        <aside class="note" id="n2" hidden><p>「真山水之川谷，远望之以取其势，近看之以取其质。」<small>郭熙《林泉高致·山水训》</small></p></aside>
+      </div>
+      <div class="anchor" data-name="远望" data-img="img/03-山水.jpg" hidden>
+        <article class="panel" aria-label="远望 · 山水">
+          <p class="quote">「远望之以取其势。」</p>
+          <p class="main">一堆卡远看是一座山，连线远看是一条河，时间轴远看是一条龙。</p>
+          <button class="mark" type="button" aria-expanded="false" aria-controls="n3">注</button>
+        </article>
+        <aside class="note" id="n3" hidden><p>「每一层不是把同一个东西缩小，而是换一个样子讲同一件事。」<small>语义缩放：Perlin &amp; Fox，Pad，1993</small></p></aside>
+      </div>
+      <div class="anchor" data-name="更远" data-img="img/04-宇宙.jpg" hidden>
+        <article class="panel" aria-label="更远 · 宇宙">
+          <p class="main">用宇宙来理解精神世界。</p>
+          <p class="main">becoming 包括正负形，是包含了所有时间线索的当下全部本质。</p>
+          <button class="mark" type="button" aria-expanded="false" aria-controls="n4">注</button>
+        </article>
+        <aside class="note" id="n4" hidden><p>「因月夜照其影于素壁之上，则竹之真形出矣。」影子是负形，负形让真形出来。<small>郭熙《林泉高致·山水训》</small></p></aside>
+      </div>
+      <div class="anchor" data-name="时间" data-img="img/05-龙.jpg" hidden>
+        <article class="panel" aria-label="时间 · 龙">
+          <p class="quote">「视为昼，瞑为夜，吹为冬，呼为夏。」</p>
+          <p class="main">用龙来理解时间。</p>
+          <p class="main">时间把各个尺度串在一起。「在局部和整体之间来回关注扫描更新判断的觉知」，在尺度之间来回，就是这个练习本身。</p>
+          <button class="mark" type="button" aria-expanded="false" aria-controls="n5">注</button>
+        </article>
+        <aside class="note" id="n5" hidden><p>「钟山之神，名曰烛阴，视为昼，瞑为夜，吹为冬，呼为夏……息为风」<small>《山海经·海外北经》</small></p><p>「绵延（durée）是过去连续不断的推进，它啃进未来，一边前进一边膨胀。」<small>柏格森《创造进化论》，1907</small></p></aside>
+      </div>
+      <div class="anchor" data-name="回到身体" data-img="img/01-此刻.jpg" hidden>
+        <article class="panel" aria-label="回到身体">
+          <p class="main">沿着身体循环在时间中行动，就是提高可迁移性的方法。</p>
+          <p class="main">原来，变化生命中的稳定的幸福，就藏在我可以驾驭的身体循环之中。</p>
+        </article>
+      </div>
+      <div class="anchor" data-name="你的花瓶" data-img="img/06-花瓶.jpg" hidden>
+        <article class="panel" aria-label="你的花瓶">
+          <p class="main">我给所有人的一个世界，他们借用这套隐喻，自然可以组织自己的内容。</p>
+          <p class="main">「花瓶」可以是用户的信息和思考。</p>
+          <div class="ways"><a href="https://youyang.art/wilder-mountain-dojo/">来工作坊</a><span>生命地图</span><a href="mailto:qingdaoyyy@gmail.com">一起营造空间</a></div>
+          <button class="mark" type="button" aria-expanded="false" aria-controls="n7">注</button>
+        </article>
+        <aside class="note" id="n7" hidden><p>鲁宾花瓶：看正形是花瓶，看负形是两张脸。</p><p>「埏埴以为器，当其无，有器之用。」<small>《老子》第十一章</small></p></aside>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  const ns = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => { const n = document.createElementNS(ns, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const stations = [...document.querySelectorAll('.station')];
+  const layers = [...document.querySelectorAll('.layer')];
+  const mapLayer = layers[0];
+  function drawMap() {
+    const w = innerWidth, h = innerHeight, narrow = w < 900;
+    const s = narrow ? Math.min(w * 0.9 / 680, h * 0.5 / 625) : Math.min(h * 0.77 / 625, w * 0.6 / 680);
+    const cx = narrow ? w / 2 : w * 0.32, cy = narrow ? h * 0.36 : h * 0.55;
+    const font = Math.round(Math.max(11, Math.min(15, 15 * s))), big = font + 2;
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const stars = mapLayer.querySelector('.stars'), svg = mapLayer.querySelector('.fold');
+    stars.replaceChildren(); svg.replaceChildren();
+    el('rect', { width: w, height: h, fill: '#040915' }, stars);
+    for (let i = 0, n = Math.round(420 * w * h / (1456 * 816)); i < n; i++) el('circle', { cx: rnd() * w, cy: rnd() * h, r: rnd() < 0.92 ? 0.7 : 1.4, fill: 'rgba(220,232,255,' + (0.2 + rnd() * 0.5).toFixed(2) + ')' }, stars);
+    const rings = [[300, '宇宙 · 精神世界', '#cosmos'], [205, '山水 · 远望取其势：庞杂碎片和流动信息的整体全貌', '#landscape'], [118, '支点 · 近看取其质', '#fulcrum']];
+    const defs = el('defs', {}, svg);
+    const g = el('radialGradient', { id: 'core' }, defs);
+    el('stop', { offset: '0', 'stop-color': '#ffd2a0', 'stop-opacity': '1' }, g);
+    el('stop', { offset: '1', 'stop-color': '#ffb070', 'stop-opacity': '0' }, g);
+    const lg = el('linearGradient', { id: 'dragon-line', x1: '0', y1: '0', x2: '1', y2: '1' }, defs);
+    el('stop', { offset: '0', 'stop-color': '#bcd6ff' }, lg);
+    el('stop', { offset: '1', 'stop-color': '#ffc08a' }, lg);
+    for (const [r] of rings) el('circle', { cx, cy, r: r * s, fill: 'none', stroke: 'rgba(220,232,255,0.26)', 'stroke-width': 1 }, svg);
+    el('circle', { cx, cy, r: 46 * s, fill: 'url(#core)', class: 'breath' }, svg);
+    el('circle', { cx, cy, r: 7 * s, fill: '#ffe4c4' }, svg);
+    const pts = []; const r0 = 340 * s, r1 = 12 * s;
+    for (let i = 0; i <= 400; i++) { const k = i / 400; const a = -Math.PI / 2 + k * 5 * Math.PI; const r = r0 + (r1 - r0) * k; pts.push((cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a) * 0.92).toFixed(1)); }
+    el('polyline', { points: pts.join(' '), fill: 'none', stroke: 'url(#dragon-line)', 'stroke-width': Math.max(1.6, 2.4 * s), 'stroke-linecap': 'round', opacity: 0.9 }, svg);
+    const label = (a, attrs, text, cls) => { const t = el('text', { ...attrs, 'font-size': cls ? big : font, 'stroke-width': Math.max(5, 7 * s) }, a); if (cls) t.setAttribute('class', cls); t.textContent = text; };
+    for (const [r, text, href] of rings) {
+      const a = el('a', { href }, svg);
+      el('circle', { cx, cy, r: r * s, class: 'hit', 'stroke-width': Math.max(16, 28 * s) }, a);
+      label(a, { x: cx, y: cy - (r + 12) * s, 'text-anchor': 'middle' }, text);
+    }
+    const now = el('a', { href: '#now' }, svg);
+    el('circle', { cx, cy, r: Math.max(24, 46 * s), class: 'core-hit' }, now);
+    label(now, { x: cx, y: cy + 34 * s, 'text-anchor': 'middle' }, '此刻 · 身体：维持注意力的界面', 'big');
+    const dragon = el('a', { href: '#dragon' }, svg);
+    label(dragon, { x: cx + 18 * s, y: cy - r0 - 8 * s }, '龙 · 时间', 'big');
+    mapLayer.style.setProperty('--ox', cx + 'px');
+    mapLayer.style.setProperty('--oy', cy + 'px');
+  }
+  const MOVES = ['in', 'out', 'out', 'out', 'out', 'in', 'in'];
+  function zoom(i, d) {
+    if (reduce.matches) return 1;
+    if (d > 0) return MOVES[i] === 'in' ? 1 + d : 1 - 0.06 * d;
+    if (d < 0) return MOVES[i - 1] === 'in' ? 1 + 0.08 * d : 1 - 0.3 * d;
+    return 1;
+  }
+  const HOLD = 0.3, MOVE = 0.6;
+  let tops = [];
+  const measure = () => { tops = stations.map((st) => st.offsetTop); };
+  const island = document.querySelector('.island'), nav = island.querySelector('.nodes'), stack = island.querySelector('.stack');
+  const nodes = [...nav.querySelectorAll('a')], cards = [...stack.children];
+  const nowLabel = nav.querySelector('[data-scale="now"] span');
+  cards.forEach((card, i) => layers[i + 1].style.setProperty('--img', 'url("' + card.dataset.img + '")'));
+  const NEAR = 0.3;
+  const lift = () => island.style.setProperty('--h', stack.offsetHeight + 10 + 'px');
+  new ResizeObserver(lift).observe(stack);
+  let at = -1, open = false, userOpen = true;
+  function show() {
+    const st = stations[at], which = st.dataset.scale;
+    document.body.dataset.at = at;
+    nav.dataset.scale = which || '';
+    cards.forEach((card, i) => { card.hidden = i !== at - 1; });
+    nowLabel.textContent = which === 'now' && cards[at - 1].dataset.name || '此刻';
+    for (const a of nodes) {
+      const on = a.dataset.scale === which;
+      a.classList.toggle('on', on);
+      a.toggleAttribute('aria-current', on);
+      if (on) a.setAttribute('aria-controls', 'card');
+      else { a.removeAttribute('aria-controls'); a.removeAttribute('aria-expanded'); }
+    }
+    nav.querySelector('.dragon').inert = which !== 'all';
+    closeNotes();
+    lift();
+  }
+  function frame() {
+    const y = Math.max(0, scrollY), last = stations.length - 1;
+    let k = 0;
+    while (k < last && y >= tops[k + 1]) k++;
+    const t = k < last ? Math.min(1, Math.max(0, ((y - tops[k]) / innerHeight - HOLD) / MOVE)) : 0;
+    layers.forEach((layer, i) => {
+      const o = i === k ? 1 : i === k + 1 ? t : 0;
+      layer.style.opacity = o;
+      layer.style.visibility = o > 0.001 ? 'visible' : 'hidden';
+      layer.style.setProperty('--s', i === k ? zoom(i, t) : i === k + 1 ? zoom(i, t - 1) : 1);
+    });
+    const now = t < 0.5 ? k : k + 1;
+    const o = now > 0 && userOpen && Math.abs(y - tops[now]) < innerHeight * NEAR;
+    if (now !== at) {
+      if (at >= 0) history.replaceState(null, '', '#' + stations[now].id);
+      at = now;
+      show();
+    } else if (o === open) return;
+    open = o;
+    island.classList.toggle('open', o);
+    const cur = nav.querySelector('.on');
+    if (cur) cur.setAttribute('aria-expanded', o);
+    if (o) return;
+    closeNotes();
+    if (cur && stack.contains(document.activeElement)) cur.focus({ preventScroll: true });
+  }
+  nav.addEventListener('click', (e) => {
+    if (!e.target.closest('.on')) return;
+    e.preventDefault();
+    if (Math.abs(scrollY - tops[at]) < innerHeight * NEAR) userOpen = !open;
+    else { userOpen = true; scrollTo({ top: tops[at] }); }
+    island.style.setProperty('--wait', '0s');
+    frame();
+  });
+  let queued = false;
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; island.style.removeProperty('--wait'); frame(); }); } }, { passive: true });
+  let resizing = 0;
+  addEventListener('resize', () => { clearTimeout(resizing); resizing = setTimeout(() => { measure(); drawMap(); frame(); }, 120); });
+  const closeNotes = () => {
+    for (const mark of document.querySelectorAll('.mark[aria-expanded="true"]')) {
+      mark.setAttribute('aria-expanded', 'false');
+      document.getElementById(mark.getAttribute('aria-controls')).hidden = true;
+    }
+  };
+  for (const mark of document.querySelectorAll('.mark')) {
+    mark.addEventListener('click', () => {
+      const open = mark.getAttribute('aria-expanded') !== 'true';
+      mark.setAttribute('aria-expanded', open);
+      document.getElementById(mark.getAttribute('aria-controls')).hidden = !open;
+    });
+  }
+  const site = document.querySelector('.site'), menu = site.querySelector('.menu');
+  menu.addEventListener('click', () => {
+    const open = menu.getAttribute('aria-expanded') !== 'true';
+    menu.setAttribute('aria-expanded', open);
+    site.toggleAttribute('data-open', open);
+  });
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    closeNotes();
+    const hovered = document.querySelector('.anchor:hover');
+    if (hovered) {
+      document.body.dataset.quiet = '';
+      hovered.addEventListener('pointerleave', () => delete document.body.dataset.quiet, { once: true });
+    }
+    if (site.hasAttribute('data-open')) { menu.setAttribute('aria-expanded', 'false'); site.removeAttribute('data-open'); menu.focus(); }
+  });
+  measure();
+  drawMap();
+  frame();
+  requestAnimationFrame(() => document.documentElement.classList.add('ready'));
+})();
+</script>
+</body>
+</html>

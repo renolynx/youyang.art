@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -75,6 +76,20 @@ class DraftTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):self.store.release(saved['revision'],push=False)
         self.assertEqual(self.store.source.read_bytes(),before)
         self.assertEqual(self.store.read()['revision'],saved['revision'])
+    def test_carried_pages_ship_unchanged_and_stay_checked(self):
+        """_src/static/<address>/ goes live byte for byte, is listed in the sitemap and in the release, and a stale copy fails verification."""
+        shutil.copytree(ROOT/'_src',self.root/'_src',dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__','cv-password.txt','cv.html','_unused'))
+        for folder in ('assets','media'):(self.root/folder).symlink_to(ROOT/folder,target_is_directory=True)
+        shutil.copy(ROOT/'favicon.ico',self.root/'favicon.ico')
+        for name,text in (('cv-password.txt','test'),('content/cv.html','<p>CV</p>')):(self.root/'_src'/name).write_text(text)
+        page=self.root/'_src/static/some/page';(page/'img').mkdir(parents=True)
+        (page/'index.html').write_text('<!DOCTYPE html><title>Page</title>');(page/'img/图.jpg').write_bytes(b'jpg')
+        with self.store.prepared(self.store.read()['revision']) as (stage,paths,_):
+            self.assertEqual((stage/'some/page/img/图.jpg').read_bytes(),b'jpg')
+            self.assertIn('/some/page/</loc>',(stage/'sitemap.xml').read_text())
+            for name in ('some/page/index.html','_src/static/some/page/index.html'):self.assertIn(name,paths)
+            (stage/'some/page/index.html').write_text('old')
+            with self.assertRaisesRegex(RuntimeError,'out of date: some/page/index.html'):self.store.command([sys.executable,'_src/verify.py'],stage)
     def test_reloading_source_keeps_unsaved_input_in_history(self):
         saved=self.save_changed();unsaved=copy.deepcopy(saved['site']);unsaved['pages'][0]['description']='not saved yet'
         fresh=self.store.reload_source(saved['revision'],unsaved)

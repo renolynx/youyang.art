@@ -494,6 +494,12 @@ def render(page, depth, motion_preview=False):
     route_key = ('index.html' if depth == 0 else (page['slug']+'/' if LANG=='en' else route(page['slug'], LANG)) + 'index.html')
     return annotate_motion(''.join(out), route_key, preview=motion_preview)
 
+# Pages made elsewhere and carried whole: every file under _src/static/<address>/ ships unchanged at that address.
+STATIC = ROOT / '_src/static'
+
+def static_files():
+    return [p.relative_to(STATIC).as_posix() for p in sorted(STATIC.rglob('*')) if p.is_file() and not p.name.startswith('.')]
+
 def main():
     global LANG
     written = []
@@ -540,6 +546,11 @@ def main():
         if (ROOT / name).read_bytes() != original:
             raise RuntimeError('Frozen CV output changed: ' + name)
     LANG = 'en'
+    for name in static_files():
+        target = ROOT / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((STATIC / name).read_bytes())
+        written.append(name)
     cname = ROOT / 'CNAME'
     if S.get('customDomain'):
         cname.write_text(S['url'].split('//')[1] + '\n')
@@ -549,10 +560,12 @@ def main():
     (ROOT / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % SITE_URL)
     urls = ''.join('<url><loc>%s/%s</loc></url>' % (SITE_URL, route(p['slug'], lang))
                    for p in PAGES for lang in (['en', 'zh'] if p.get('zh') else ['en']))
+    urls += ''.join('<url><loc>%s/%s</loc></url>' % (SITE_URL, name[:-len('index.html')])
+                    for name in static_files() if name.endswith('/index.html'))
     (ROOT / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</urlset>\n' % urls)
-    print('built %d pages' % len(written))
+    print('built %d pages' % sum(w.endswith('index.html') for w in written))
     for w in written: print('  ', w)
 
 if __name__ == '__main__':

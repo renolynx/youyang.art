@@ -71,6 +71,9 @@ def expected_pages():
 
 
 EXPECTED = expected_pages()
+# Pages carried whole from _src/static/ (build.py static_files): present, unchanged and in the sitemap.
+STATIC = {p.relative_to(ROOT / '_src/static').as_posix(): p for p in (ROOT / '_src/static').rglob('*')
+          if p.is_file() and not p.name.startswith('.')}
 
 
 def error(label, message):
@@ -187,7 +190,10 @@ def main():
     configured_base = (SETTINGS['url'] if SETTINGS.get('customDomain')
                        else SETTINGS.get('previewUrl', SETTINGS['url'])).rstrip('/')
     outputs = {str(p.relative_to(ROOT)) for p in ROOT.rglob('index.html') if not any(part in ('.git', '.desk', '_src') for part in p.relative_to(ROOT).parts)}
-    for extra in outputs - EXPECTED.keys():
+    for name, source in STATIC.items():
+        if not (ROOT / name).is_file() or (ROOT / name).read_bytes() != source.read_bytes():
+            error('generated output', 'carried page is missing or out of date: ' + name)
+    for extra in outputs - EXPECTED.keys() - STATIC.keys():
         error('generated output', 'unexpected stale page: ' + extra)
     for missing in EXPECTED.keys() - outputs:
         error('generated output', 'missing page: ' + missing)
@@ -199,6 +205,7 @@ def main():
         urls = []
         error('sitemap.xml', 'missing or invalid output: ' + str(exc))
     expected_urls = {configured_base + '/' + info[2] for info in EXPECTED.values()}
+    expected_urls |= {configured_base + '/' + name[:-len('index.html')] for name in STATIC if name.endswith('/index.html')}
     if set(urls) != expected_urls or len(urls) != len(set(urls)):
         error('sitemap.xml', 'canonical URL set or uniqueness is incorrect')
     robots = (ROOT / 'robots.txt').read_text() if (ROOT / 'robots.txt').is_file() else ''

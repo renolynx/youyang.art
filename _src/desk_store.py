@@ -81,12 +81,13 @@ class Store:
             result=self.command([sys.executable,'_src/build.py'],stage)
             proof=self.command([sys.executable,'_src/verify.py'],stage)
             paths=[line.strip() for line in result.splitlines() if line.startswith('   ')]
+            paths+=[p.relative_to(stage).as_posix() for p in (stage/'_src/static').rglob('*') if p.is_file() and not p.name.startswith('.')]
             paths+=['robots.txt','sitemap.xml','.nojekyll','_src/content/site.json']
             if (stage/'CNAME').exists(): paths.append('CNAME')
             atomic(stage/'release.json',encoded({'revision':revision,'builtAt':time.time()}));paths.append('release.json')
             old={p['slug']:p for p in json.loads(self.source.read_text())['pages']}
             changed=[p['title'] for p in current['site']['pages'] if old.get(p['slug'])!=p]
-            yield stage,paths,{'ok':True,'revision':revision,'changed':changed,'pages':len(paths)-6,'verification':proof.splitlines()[0]}
+            yield stage,paths,{'ok':True,'revision':revision,'changed':changed,'pages':sum(p.endswith('index.html') and not p.startswith('_src/') for p in paths),'verification':proof.splitlines()[0]}
     def prepare(self, revision):
         with self.lock, self.prepared(revision) as (_,__,result): return result
     def release(self, revision, push=True):
@@ -106,6 +107,8 @@ class Store:
             # Exact content/build/media paths only. Never git add -A or include private inputs.
             manifest=json.loads((self.root/'_src/media.json').read_text())
             paths+=['_src/media.json']+[m['src'] for m in manifest.values() if (self.root/m['src']).is_file()]
+            # The generator that built this release is committed with it, so a checkout rebuilds the same pages.
+            paths+=self.command(['git','diff','--name-only','HEAD','--','_src/*.py']).splitlines()
             paths=sorted(set(paths))
             self.command(['git','add','--']+paths)
             diff=subprocess.run(['git','diff','--cached','--quiet','--']+paths,cwd=self.root)
