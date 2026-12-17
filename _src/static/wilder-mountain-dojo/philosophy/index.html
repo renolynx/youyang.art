@@ -56,12 +56,13 @@ a { color: inherit; }
 .site .here, .site .menu { display: none; }
 .map-link { position: fixed; right: 48px; top: 22px; z-index: 3; padding: 9px 16px; border-radius: 999px; background: var(--glass); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); font: 500 13px/1 var(--sans); letter-spacing: 0.12em; text-decoration: none; transition: opacity .3s; }
 [data-at="0"] .map-link { opacity: 0; visibility: hidden; }
-.nodes { position: fixed; z-index: 3; right: 40px; top: 50%; translate: 0 -50%; width: 52px; height: 232px; pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-.nodes a { position: absolute; left: 0; top: -14px; width: 100%; height: 28px; border-radius: 999px; }
-.pill { position: absolute; left: 50%; border-radius: 999px; background: var(--glass); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); box-shadow: inset 0 0 5px rgba(238, 242, 248, 0.3);  cursor: grab; transition: background-color .16s var(--ease); }
+.nodes { position: fixed; z-index: 3; right: 40px; top: 50%; translate: 0 -50%; width: 52px; height: 344px; pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.nodes a { position: absolute; left: 0; top: -22px; width: 100%; height: 44px; border-radius: 999px; }
+.pill { position: absolute; left: 50%; top: -18px; width: 36px; height: 36px; margin-left: -18px; cursor: grab; will-change: transform; } 
+.pill::before { content: ""; position: absolute; inset: 0; border-radius: 50%; transform: scale(var(--w, 1), var(--h, 1)); background: var(--glass); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); box-shadow: inset 0 0 5px rgba(238, 242, 248, 0.3);  transition: background-color .16s var(--ease); }
 .pill::after { content: ""; position: absolute; inset: -2px -8px; } 
 [data-drag="held"] .nodes, [data-drag="held"] .pill { cursor: grabbing; }
-[data-drag="held"] .pill { background-color: rgba(238, 242, 248, 0.24); }
+[data-drag="held"] .pill::before { background-color: rgba(238, 242, 248, 0.24); }
 .marks { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 2px rgba(2, 6, 16, 0.5)) drop-shadow(0 0 6px rgba(2, 6, 16, 0.5)); }
 .nodes span { position: absolute; right: calc(100% + 6px); top: 50%; translate: 0 -50%; padding: 7px 10px 7px 12px; border-radius: 999px; background: rgba(6, 12, 28, 0.8); color: var(--ink); font: 400 12px/1 var(--sans); letter-spacing: 0.14em; white-space: nowrap; opacity: 0; transition: opacity .16s; pointer-events: none; }
 .pill span { right: calc(100% + 14px); }
@@ -80,20 +81,19 @@ main { position: relative; z-index: 2; pointer-events: none; }
 .anchor { position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: max-content; max-width: 100%; padding: 28px 34px 10px; }
 .anchor[hidden] { display: block; visibility: hidden; }
 .panel { position: relative; }
-.main, .quote { text-shadow: 0 1px 14px rgba(2, 6, 16, 0.8), 0 0 3px rgba(2, 6, 16, 0.55); }
-.main, .quote, .note { text-wrap: pretty; }
-.main, .quote { margin: 0; font: 400 24px/1.75 var(--serif); }
-.quote { color: #cfe0f6; }
-.main + .main, .quote + .main { margin-top: 10px; }
-.mark { position: absolute; top: 8px; right: -12px; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; font: 500 12px/1 var(--sans); color: var(--ink); background: rgba(4, 9, 21, 0.42); cursor: pointer; }
+.main { text-shadow: 0 1px 14px rgba(2, 6, 16, 0.8), 0 0 3px rgba(2, 6, 16, 0.55); }
+.main, .note { text-wrap: pretty; }
+.main { margin: 0; font: 400 22px/1.75 var(--serif); text-align: center; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
+.main + .main { margin-top: 20px; }
+.main small { display: block; margin-top: 8px; font: 400 12px/1.5 var(--sans); letter-spacing: 0.08em; color: var(--ink-soft); }
+.mark { position: absolute; top: -20px; right: -26px; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; font: 500 12px/1 var(--sans); color: var(--ink); background: rgba(4, 9, 21, 0.42); cursor: pointer; }
 .mark::after { content: ""; position: absolute; inset: -9px; }
 .mark[aria-expanded="true"] { background: var(--ink); color: #0a1630; }
-.panel > :first-child { padding-right: 28px; } 
-.note { width: 0; min-width: 100%; height: 0; overflow: hidden; font: 400 15px/1.7 var(--serif); color: #d6deea; }
+.note { width: 0; min-width: 100%; height: 0; overflow: hidden; font: 400 17px/1.75 var(--serif); color: #d6deea; }
 .note[hidden] { display: block; visibility: hidden; }
-.note p { margin: 0; padding-top: 18px; }
-.note small { display: block; margin-top: 6px; font: 400 12px/1.5 var(--sans); letter-spacing: 0.08em; color: var(--ink-soft); }
-.ways { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.note p { margin: 0; padding-top: 8px; }
+.note p:first-child { padding-top: 22px; }
+.ways { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
 .ways > * { padding: 11px 18px; border-radius: 999px; background: rgba(238, 242, 248, 0.14); font: 500 14px/1 var(--sans); letter-spacing: 0.08em; text-decoration: none; }
 .ways a:hover { background: rgba(238, 242, 248, 0.24); }
 .ways span { opacity: 0.5; } 
@@ -108,26 +108,32 @@ main { position: relative; z-index: 2; pointer-events: none; }
   .map-link { display: none; }
   .nodes { right: 20px; }
   .island { --side: 76px; bottom: 32px; }
-  .main, .quote { font-size: 21px; }
+  .main { font-size: 21px; }
 }
 @media (max-width: 640px) {
   .site { left: 22px; right: 22px; top: 22px; }
   .nodes { right: 0; }
   .island { --side: 50px; bottom: 28px; }
   .anchor { padding: 22px 22px 8px; }
-  .mark { top: 2px; right: -10px; }
-  .main, .quote { font-size: 18px; line-height: 1.7; }
-  .note { font-size: 14px; line-height: 1.6; }
-  .note p { padding-top: 14px; }
+  .panel { padding-top: 6px; } 
+  .mark { top: -16px; right: -16px; }
+  .main { font-size: 18px; }
+  .main + .main { margin-top: 16px; }
+  .main small { margin-top: 6px; }
+  .note { font-size: 15px; line-height: 1.65; }
+  .note p:first-child { padding-top: 16px; }
 }
 @media (max-width: 640px) and (max-height: 600px), (max-width: 340px) {
   .island { bottom: 16px; }
   .anchor { padding: 16px 18px 4px; }
-  .main, .quote { font-size: 16px; line-height: 1.62; }
-  .main + .main, .quote + .main { margin-top: 6px; }
-  .note { font-size: 13px; line-height: 1.5; }
-  .note p { padding-top: 10px; }
-  .note small { margin-top: 2px; }
+  .panel { padding-top: 7px; }
+  .mark { top: -11px; right: -12px; width: 22px; height: 22px; font-size: 11px; }
+  .main { font-size: 16px; line-height: 1.62; }
+  .main + .main { margin-top: 10px; }
+  .main small { margin-top: 2px; }
+  .note { font-size: 14px; line-height: 1.55; }
+  .note p { padding-top: 5px; }
+  .note p:first-child { padding-top: 10px; }
 }
 </style>
 </head>
@@ -192,70 +198,62 @@ main { position: relative; z-index: 2; pointer-events: none; }
     <div class="stack" id="card">
       <div class="anchor" data-name="全图" hidden>
         <article class="panel" aria-label="全图 · 跨尺度折叠">
-          <p class="main">我正在开发的产品很像是一个跨尺度折叠的信息结构。很多不同的意象是视野放到不同尺度里所看到的不同形象。</p>
-          <p class="main">人通过隐喻，来理解抽象的概念。</p>
-          <button class="mark" type="button" aria-expanded="false" aria-controls="n0">注</button>
+          <p class="main">「隐喻的本质，是借一种事物，理解和体验另一种事物。」<small>Lakoff &amp; Johnson《我们赖以生存的隐喻》，1980</small></p>
+          <button class="mark" type="button" aria-expanded="false" aria-controls="n0" aria-label="注解">注</button>
         </article>
-        <aside class="note" id="n0" hidden><p>「人靠身体的经验去理解抽象的东西。」<small>Lakoff &amp; Johnson《我们赖以生存的隐喻》，1980</small></p></aside>
+        <aside class="note" id="n0" hidden><p>我正在开发的产品很像是一个跨尺度折叠的信息结构。很多不同的意象是视野放到不同尺度里所看到的不同形象。</p><p>人通过隐喻，来理解抽象的概念。</p></aside>
       </div>
       <div class="anchor" data-name="此刻" data-img="img/01-此刻.jpg" hidden>
         <article class="panel" aria-label="此刻 · 身体">
-          <p class="main">以身体为入口，重新理解时间。</p>
-          <p class="main">身体作为维持注意力的界面。</p>
-          <button class="mark" type="button" aria-expanded="false" aria-controls="n1">注</button>
+          <p class="main">「盖身即山川而取之，则山水之意度见矣。」<small>郭熙《林泉高致·山水训》</small></p>
+          <button class="mark" type="button" aria-expanded="false" aria-controls="n1" aria-label="注解">注</button>
         </article>
-        <aside class="note" id="n1" hidden><p>「盖身即山川而取之，则山水之意度见矣。」<small>郭熙《林泉高致·山水训》</small></p></aside>
+        <aside class="note" id="n1" hidden><p>以身体为入口，重新理解时间。</p><p>身体作为维持注意力的界面。</p></aside>
       </div>
       <div class="anchor" data-name="近看" data-img="img/02-支点.jpg" hidden>
         <article class="panel" aria-label="近看 · 支点">
-          <p class="quote">「近看之以取其质。」</p>
-          <p class="main">当我找到适合的身体姿势，让体重被更多支点撑起时，我就可以相对从容的移动。</p>
-          <button class="mark" type="button" aria-expanded="false" aria-controls="n2">注</button>
+          <p class="main">「真山水之川谷，远望之以取其势，近看之以取其质。」<small>郭熙《林泉高致·山水训》</small></p>
+          <button class="mark" type="button" aria-expanded="false" aria-controls="n2" aria-label="注解">注</button>
         </article>
-        <aside class="note" id="n2" hidden><p>「真山水之川谷，远望之以取其势，近看之以取其质。」<small>郭熙《林泉高致·山水训》</small></p></aside>
+        <aside class="note" id="n2" hidden><p>当我找到适合的身体姿势，让体重被更多支点撑起时，我就可以相对从容的移动。</p></aside>
       </div>
       <div class="anchor" data-name="远望" data-img="img/03-山水.jpg" hidden>
         <article class="panel" aria-label="远望 · 山水">
-          <p class="quote">「远望之以取其势。」</p>
-          <p class="main">一堆卡远看是一座山，连线远看是一条河，时间轴远看是一条龙。</p>
-          <button class="mark" type="button" aria-expanded="false" aria-controls="n3">注</button>
+          <p class="main">「远望之以取其势。」<small>郭熙《林泉高致·山水训》</small></p>
+          <p class="main">「一个对象放大或缩小时，人常想看到不同的信息。」<small>语义缩放：Perlin &amp; Fox，Pad，1993</small></p>
+          <button class="mark" type="button" aria-expanded="false" aria-controls="n3" aria-label="注解">注</button>
         </article>
-        <aside class="note" id="n3" hidden><p>「每一层不是把同一个东西缩小，而是换一个样子讲同一件事。」<small>语义缩放：Perlin &amp; Fox，Pad，1993</small></p></aside>
+        <aside class="note" id="n3" hidden><p>一堆卡远看是一座山，连线远看是一条河，时间轴远看是一条龙。</p></aside>
       </div>
       <div class="anchor" data-name="更远" data-img="img/04-宇宙.jpg" hidden>
         <article class="panel" aria-label="更远 · 宇宙">
-          <p class="main">用宇宙来理解精神世界。</p>
-          <p class="main">becoming 包括正负形，是包含了所有时间线索的当下全部本质。</p>
-          <button class="mark" type="button" aria-expanded="false" aria-controls="n4">注</button>
+          <p class="main">「因月夜照其影于素壁之上，则竹之真形出矣。」<small>郭熙《林泉高致·山水训》</small></p>
+          <button class="mark" type="button" aria-expanded="false" aria-controls="n4" aria-label="注解">注</button>
         </article>
-        <aside class="note" id="n4" hidden><p>「因月夜照其影于素壁之上，则竹之真形出矣。」影子是负形，负形让真形出来。<small>郭熙《林泉高致·山水训》</small></p></aside>
+        <aside class="note" id="n4" hidden><p>用宇宙来理解精神世界。</p><p>becoming 包括正负形，是包含了所有时间线索的当下全部本质。</p><p>影子是负形，负形让真形出来。</p></aside>
       </div>
       <div class="anchor" data-name="时间" data-img="img/05-龙.jpg" hidden>
         <article class="panel" aria-label="时间 · 龙">
-          <p class="quote">「视为昼，瞑为夜，吹为冬，呼为夏。」</p>
-          <p class="main">用龙来理解时间。</p>
-          <p class="main">时间把各个尺度串在一起。「在局部和整体之间来回关注扫描更新判断的觉知」，在尺度之间来回，就是这个练习本身。</p>
-          <button class="mark" type="button" aria-expanded="false" aria-controls="n5">注</button>
+          <p class="main">「钟山之神，名曰烛阴，视为昼，瞑为夜，吹为冬，呼为夏……息为风」<small>《山海经·海外北经》</small></p>
+          <p class="main">「绵延（durée）是过去连续不断的推进，它啃进未来，一边前进一边膨胀。」<small>柏格森《创造进化论》，1907</small></p>
+          <button class="mark" type="button" aria-expanded="false" aria-controls="n5" aria-label="注解">注</button>
         </article>
-        <aside class="note" id="n5" hidden><p>「钟山之神，名曰烛阴，视为昼，瞑为夜，吹为冬，呼为夏……息为风」<small>《山海经·海外北经》</small></p><p>「绵延（durée）是过去连续不断的推进，它啃进未来，一边前进一边膨胀。」<small>柏格森《创造进化论》，1907</small></p></aside>
+        <aside class="note" id="n5" hidden><p>用龙来理解时间。</p><p>时间把各个尺度串在一起。「在局部和整体之间来回关注扫描更新判断的觉知」，在尺度之间来回，就是这个练习本身。</p></aside>
       </div>
       <div class="anchor" data-name="回到身体" data-img="img/01-此刻.jpg" hidden>
         <article class="panel" aria-label="回到身体">
-          <p class="quote">「观我生，进退。」</p>
-          <p class="main">沿着身体循环在时间中行动，就是提高可迁移性的方法。</p>
-          <p class="main">原来，变化生命中的稳定的幸福，就藏在我可以驾驭的身体循环之中。</p>
-          <button class="mark" type="button" aria-expanded="false" aria-controls="n6">注</button>
+          <p class="main">「观我生，进退，未失道也。」<small>《易经·观卦》六三，象传</small></p>
+          <button class="mark" type="button" aria-expanded="false" aria-controls="n6" aria-label="注解">注</button>
         </article>
-        <aside class="note" id="n6" hidden><p>「观我生，进退，未失道也。」<small>《易经·观卦》六三，象传</small></p></aside>
+        <aside class="note" id="n6" hidden><p>沿着身体循环在时间中行动，就是提高可迁移性的方法。</p><p>原来，变化生命中的稳定的幸福，就藏在我可以驾驭的身体循环之中。</p></aside>
       </div>
       <div class="anchor" data-name="你的花瓶" data-img="img/06-花瓶.jpg" hidden>
         <article class="panel" aria-label="你的花瓶">
-          <p class="main">我给所有人的一个世界，他们借用这套隐喻，自然可以组织自己的内容。</p>
-          <p class="main">「花瓶」可以是用户的信息和思考。</p>
+          <p class="main">「埏埴以为器，当其无，有器之用。」<small>《老子》第十一章</small></p>
           <div class="ways"><a href="https://youyang.art/wilder-mountain-dojo/">来工作坊</a><span>生命地图</span><a href="mailto:qingdaoyyy@gmail.com">一起营造空间</a></div>
-          <button class="mark" type="button" aria-expanded="false" aria-controls="n7">注</button>
+          <button class="mark" type="button" aria-expanded="false" aria-controls="n7" aria-label="注解">注</button>
         </article>
-        <aside class="note" id="n7" hidden><p>鲁宾花瓶：看正形是花瓶，看负形是两张脸。</p><p>「埏埴以为器，当其无，有器之用。」<small>《老子》第十一章</small></p></aside>
+        <aside class="note" id="n7" hidden><p>我给所有人的一个世界，他们借用这套隐喻，自然可以组织自己的内容。</p><p>「花瓶」可以是用户的信息和思考。</p><p>鲁宾花瓶：看正形是花瓶，看负形是两张脸。</p></aside>
       </div>
     </div>
     <button class="title" type="button" aria-controls="card"></button>
@@ -331,7 +329,7 @@ main { position: relative; z-index: 2; pointer-events: none; }
     if (card.dataset.img) layers[i].style.setProperty('--img', 'url("' + card.dataset.img + '")');
     return word;
   });
-  const NEAR = 0.3, DOT = 28, R = 18, BAR = 40;
+  const NEAR = 0.3, DOT = 44, R = 18, BAR = 40;
   let at = -1, open = false, userOpen = true, raised = false, waiting = 0, shown = 0, noted = false;
   const clamp = (x) => Math.min(1, Math.max(0, x));
   const ease = (x) => { const c = clamp(x); return c * c * (3 - 2 * c); };
@@ -345,13 +343,9 @@ main { position: relative; z-index: 2; pointer-events: none; }
     return false;
   };
   let busy = false, still = false;
-  const spring = (s, to, w, z, dt) => {
-    if (still || reduce.matches) { s.x = to; s.v = 0; return s.x; }
-    const d = s.x - to, q = w * Math.sqrt(1 - z * z), e = Math.exp(-z * w * dt), c = Math.cos(q * dt), n = Math.sin(q * dt) / q;
-    s.x = to + e * (d * c + (s.v + z * w * d) * n);
-    s.v = e * (s.v * c - (z * w * s.v + w * w * d) * n);
-    if (Math.abs(s.x - to) > 0.004 || Math.abs(s.v) > 0.05) busy = true;
-    else { s.x = to; s.v = 0; }
+  const move = (s, to, w, dt) => {
+    if (still || reduce.matches) { s.x = to; s.v = 0; }
+    else if (chase(s, to, w, dt)) busy = true;
     return s.x;
   };
   const rest = (x = 0) => ({ x, v: 0 });
@@ -371,7 +365,7 @@ main { position: relative; z-index: 2; pointer-events: none; }
     });
     g.replaceChildren();
     for (const s of strokes) s.path = el('path', s.solid ? { fill: 'currentColor', stroke: 'none' } : {}, g);
-    return { g, strokes, y: rest(), aside: rest(), size: rest(1), grown: rest(), drawn: -1 };
+    return { g, strokes, aside: rest(), size: rest(1), show: rest(1), grown: rest(), drawn: -1 };
   });
   function drawMark(m, t) {
     if (Math.abs(m.drawn - t) < 0.0005) return;
@@ -382,8 +376,7 @@ main { position: relative; z-index: 2; pointer-events: none; }
     }
   }
   const knob = rest();
-  let was = 0, swept = 0;
-  const top = rest(), end = rest();      
+  const disc = rest(), press = rest();
   const tall = rest(), wide = rest(), fold = rest(), puff = rest();
   let near = null, over = false, sizes = [], full = 0;
   const size = () => {
@@ -394,28 +387,23 @@ main { position: relative; z-index: 2; pointer-events: none; }
     });
   };
   function draw(dt) {
-    const k = knob.x, between = Math.sin(Math.PI * k) ** 2;
-    const c = R + k * DOT, half = (R + 4 * between) * (held ? 1.12 : 1), lead = held ? 60 : 36, trail = held ? 30 : 17;
-    spring(top, c - half, top.x > c - half ? lead : trail, 0.66, dt);
-    spring(end, c + half, end.x < c + half ? lead : trail, 0.66, dt);
-    const long = end.x - top.x, w = 2 * (R - 6 * between) * (held ? 1.12 : 1) / Math.max(0.6, 1 + (long - 2 * half) / 60);
-    pill.style.top = top.x + 'px';
-    pill.style.height = long + 'px';
-    pill.style.width = w + 'px';
-    pill.style.marginLeft = -w / 2 + 'px';
-    if (still) swept = 0;
-    else swept += (Math.max(-420, Math.min(420, (c - was) / Math.max(dt, 0.001))) - swept) * (1 - Math.exp(-14 * dt));
-    was = c;
-    if (Math.abs(swept) > 1) busy = true;
+    const was = disc.x, k = move(disc, knob.x, held ? 70 : 40, dt), pace = still ? 0 : Math.abs(k - was) / Math.max(dt, 0.001);
+    const between = Math.sin(Math.PI * k) ** 2, big = 1 + 0.04 * move(press, +held, 40, dt);
+    pill.style.transform = 'translateY(' + (R + k * DOT).toFixed(2) + 'px)';
+    pill.style.setProperty('--w', (big * (1 - 0.04 * between)).toFixed(3));
+    pill.style.setProperty('--h', (big * (1 + 0.05 * between)).toFixed(3));
+    const middle = Math.min(marks.length - 3, Math.max(2, k));
     marks.forEach((m, i) => {
-      const d = i - k, far = Math.abs(d), beyond = Math.max(0, far - 1);
-      const push = 10 * ease((far - 0.25) / 0.75) * Math.exp(-0.4 * beyond) * Math.sign(d) + 12 * Math.tanh(swept / 120) * ease(far / 0.8) * Math.exp(-0.35 * beyond);
-      const y = spring(m.y, R + i * DOT + push, 24 - 2.6 * Math.min(far, 4), 0.42, dt);
-      const t = spring(m.grown, 1 - ease((far - 0.12) / 0.5), 24, 0.62, dt);
-      const aside = spring(m.aside, near === null || held || i === near ? 0 : 6 * Math.sign(i - near) * Math.exp(-0.7 * (Math.abs(i - near) - 1)), 24, 0.5, dt) * (1 - clamp(t));
-      const s = mix(spring(m.size, (0.8 + 0.2 * Math.exp(-0.5 * beyond)) * (i === near && !held ? 2 : 1), 24, 0.5, dt), 1, clamp(t));
-      m.g.setAttribute('transform', 'translate(26 ' + (y + aside).toFixed(2) + ') rotate(' + (Math.max(-1, Math.min(1, d)) * 80).toFixed(1) + ') scale(' + s.toFixed(3) + ')');
-      m.g.setAttribute('opacity', mix(0.78, 1, clamp(t)).toFixed(3));
+      const d = i - k, far = Math.abs(d), here = i === near && !held, off = Math.abs(i - middle);
+      const y = R + i * DOT + 4 * ease(far) * Math.sign(d);
+      const home = far < 0.06;
+      if (home && pace > 0.8) busy = true;
+      const t = move(m.grown, +(home && pace <= 0.8), home ? 22 : 45, dt);
+      const aside = move(m.aside, near === null || held || i === near ? 0 : 6 * Math.sign(i - near) * Math.exp(-0.7 * (Math.abs(i - near) - 1)), 30, dt) * (1 - t);
+      const size = mix(move(m.size, here ? 2 : 1 - 0.1 * Math.max(0, off - 1), 30, dt), 1, t);
+      const show = move(m.show, here ? 1 : Math.exp(-((off / 3) ** 4)), 30, dt);
+      m.g.setAttribute('transform', 'translate(26 ' + (y + aside).toFixed(2) + ') scale(' + size.toFixed(3) + ')');
+      m.g.setAttribute('opacity', mix(0.82 * show, 1, t).toFixed(3));
       drawMark(m, t);
       nodes[i].style.transform = 'translateY(' + y + 'px)';
     });
@@ -426,10 +414,10 @@ main { position: relative; z-index: 2; pointer-events: none; }
     });
     if (shown !== at && tall.x < 0.01) { shown = at; noted = false; fold.x = fold.v = 0; }
     const up = raised && shown === at, s = sizes[shown];
-    spring(tall, +up, up ? 13.5 : 16, up ? 0.74 : 0.9, dt);
-    spring(wide, +up, up ? 15 : 14.5, up ? 0.74 : 0.9, dt);
-    spring(fold, noted ? s.note : 0, 17, 0.82, dt);
-    spring(puff, +(over && !up), 22, 0.5, dt);
+    move(tall, +up, up ? 16 : 18, dt);
+    move(wide, +up, up ? 18 : 16, dt);
+    move(fold, noted ? s.note : 0, 18, dt);
+    move(puff, +(over && !up), 26, dt);
     const tallest = BAR + s.h + fold.x, h = mix(BAR, tallest, tall.x), cap = mix(sizes[b].word, sizes[b + 1].word, p - b) + 12 * puff.x;
     const across = mix(cap, s.w, wide.x), round = Math.min(h / 2, 28), q = clamp(tall.x);
     skin.style.width = across + 'px';
@@ -451,7 +439,7 @@ main { position: relative; z-index: 2; pointer-events: none; }
       card.querySelector('.mark').setAttribute('aria-expanded', i === shown && noted);
     });
   }
-  const CLING = 0.6, GLIDE = 16, TURN = 2 * Math.PI;
+  const CLING = 0.75, GLIDE = 16, TURN = 2 * Math.PI;
   const final = stations.length - 1, within = (x) => Math.min(final, Math.max(0, x));
   const pitch = () => tops[final] / final;
   const view = { x: 0, v: 0 };
@@ -473,7 +461,7 @@ main { position: relative; z-index: 2; pointer-events: none; }
     if (goal === null) { view.x = knob.x; view.v = knob.v = 0; }
     held = true; goal = null;
     let r = knob.x;
-    for (let i = 0; i < 16; i++) r = knob.x + CLING * Math.sin(TURN * r) / TURN;
+    for (let i = 0; i < 40; i++) r = knob.x + CLING * Math.sin(TURN * r) / TURN;
     grip = e.clientY - r * DOT;
     nav.setPointerCapture(e.pointerId);
     document.documentElement.dataset.drag = 'held';
@@ -484,6 +472,8 @@ main { position: relative; z-index: 2; pointer-events: none; }
     if (!held) return;
     held = false;
     goal = Math.round(knob.x);
+    const gap = goal - knob.x;
+    knob.v = Math.sign(gap) * Math.min(GLIDE * Math.abs(gap), Math.max(0, knob.v * Math.sign(gap)));
     document.documentElement.dataset.drag = '';
     wake();
   }
